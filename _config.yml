@@ -1,0 +1,18 @@
+title: alinmechenici
+description: A blog written with Regnu.Blog.
+url: "https://mechenici.com"
+baseurl: ""
+theme: minima
+plugins:
+  - jekyll-feed
+
+exclude:
+  - "_quarto.yml"
+  - "*.qmd"
+  - "_freeze"
+  - ".quarto"
+  - "docs"
+  - "README.md"
+  - Gemfile
+  - Gemfile.lock
+  - vendor
