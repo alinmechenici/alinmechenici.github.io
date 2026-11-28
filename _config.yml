@@ -16,3 +16,4 @@ exclude:
   - Gemfile.lock
   - vendor
 regnu_theme: studio
+regnu_theme_version: 1.1.0

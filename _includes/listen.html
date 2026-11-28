@@ -1,0 +1,48 @@
+{%- comment -%}
+  Regnu themes: «Listen to this article». With `audio:` in the post's front matter, the recorded file (an Apple
+  voice, made by Regnu.Blog); with `listen: true`, the reader's own browser voice (Web Speech). Nothing else.
+{%- endcomment -%}
+{%- if page.audio -%}
+<figure class="regnu-listen">
+  <figcaption>Listen to this article</figcaption>
+  <audio controls preload="none" src="{{ page.audio | relative_url }}"></audio>
+</figure>
+{%- elsif page.listen -%}
+<div class="regnu-listen" data-lang="{{ page.lang | default: site.lang | default: 'en' }}" hidden>
+  <button type="button" class="regnu-listen-play" aria-pressed="false">
+    <span aria-hidden="true">▶</span> <span class="regnu-listen-label">Listen to this article</span>
+  </button>
+  <button type="button" class="regnu-listen-stop" hidden aria-label="Stop">■</button>
+</div>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling;
+  if (!('speechSynthesis' in window)) return;
+  box.hidden = false;
+  var play = box.querySelector('.regnu-listen-play'), stop = box.querySelector('.regnu-listen-stop');
+  var label = box.querySelector('.regnu-listen-label'), lang = box.dataset.lang, speaking = false;
+  function text() {
+    var article = document.querySelector('[data-regnu-article]') || document.querySelector('article') || document.body;
+    var clone = article.cloneNode(true);
+    clone.querySelectorAll('pre, code, script, style, .regnu-listen, figure, nav').forEach(function (n) { n.remove(); });
+    return clone.innerText.replace(/\s+/g, ' ').trim();
+  }
+  function voice() {
+    var voices = speechSynthesis.getVoices(), base = lang.slice(0, 2);
+    return voices.find(function (v) { return v.lang.toLowerCase().indexOf(base) === 0 && /premium|enhanced|natural/i.test(v.name); })
+        || voices.find(function (v) { return v.lang.toLowerCase().indexOf(base) === 0; });
+  }
+  function reset() { speaking = false; play.setAttribute('aria-pressed', 'false'); label.textContent = 'Listen to this article'; stop.hidden = true; }
+  play.addEventListener('click', function () {
+    if (speaking && !speechSynthesis.paused) { speechSynthesis.pause(); label.textContent = 'Resume'; return; }
+    if (speaking && speechSynthesis.paused) { speechSynthesis.resume(); label.textContent = 'Pause'; return; }
+    var u = new SpeechSynthesisUtterance(text());
+    u.lang = lang; var v = voice(); if (v) u.voice = v; u.rate = 1;
+    u.onend = reset; u.onerror = reset;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    speaking = true; play.setAttribute('aria-pressed', 'true'); label.textContent = 'Pause'; stop.hidden = false;
+  });
+  stop.addEventListener('click', function () { speechSynthesis.cancel(); reset(); });
+})();
+</script>
+{%- endif -%}

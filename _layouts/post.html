@@ -5,5 +5,6 @@ layout: default
 <article class="wrap narrow">
   <p class="eyebrow">Journal · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time> · {{ minutes }} min</p>
   <h1>{{ page.title | escape }}</h1>
-  <div class="prose">{{ content }}</div>
+  {% include listen.html %}
+  <div class="prose" data-regnu-article>{{ content }}</div>
 </article>

@@ -37,3 +37,12 @@ a { color: var(--accent); }
 .foot { margin-top: 5rem; border-top: 1px solid var(--line); padding: 2.5rem 0 3rem; color: var(--muted); font-size: .92rem; }
 .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; } .foot p { margin: .3rem 0; } .small { font-size: .8rem; }
 @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } .journal li { grid-template-columns: 1fr; gap: 0; } .hero { padding: 3rem 0 2.5rem; } }
+
+/* Listen to this article */
+.regnu-listen { display: flex; align-items: center; gap: .6rem; margin: 0 0 2rem; }
+figure.regnu-listen { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; }
+.regnu-listen figcaption { font-size: .8rem; font-weight: 650; color: var(--muted); margin-bottom: .5rem; }
+.regnu-listen audio { width: 100%; }
+.regnu-listen button { font: inherit; font-size: .9rem; font-weight: 650; border: 0; background: var(--accent); color: var(--accent-fg);
+  border-radius: 999px; padding: .5rem 1.1rem; cursor: pointer; }
+.regnu-listen .regnu-listen-stop { background: var(--surface); color: var(--fg); border: 1px solid var(--line); }
