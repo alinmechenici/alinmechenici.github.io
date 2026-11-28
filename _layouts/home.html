@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ site.tagline | default: site.title }}</p>
+    <h1>{{ site.description | escape }}</h1>
+    {% assign contact = site.contact.email | default: site.author.email %}{% if contact %}<p><a class="button" href="mailto:{{ contact }}">Start a conversation</a></p>{% endif %}
+  </div>
+</section>
+{% assign intro = content | strip %}{% if intro != "" %}<section class="wrap prose intro">{{ content }}</section>{% endif %}
+{% assign section_names = site.studio_sections | default: "services,projects,work" | split: "," %}
+{% for name in section_names %}
+  {% assign coll = site.collections | where: "label", name | first %}
+  {% if coll and coll.docs.size > 0 %}
+  <section class="wrap block">
+    <h2>{{ name | capitalize }}</h2>
+    <div class="tiles">
+    {% for doc in coll.docs %}
+      <a class="tile" href="{{ doc.url | relative_url }}">
+        <h3>{{ doc.title | escape }}</h3>
+        <p>{{ doc.summary | default: doc.excerpt | strip_html | normalize_whitespace | truncate: 140 }}</p>
+        <span class="more">Read more →</span>
+      </a>
+    {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+{% endfor %}
+{% if site.posts.size > 0 %}
+<section class="wrap block">
+  <h2>Journal</h2>
+  <ul class="journal">
+  {% for post in site.posts limit: 6 %}
+    <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}

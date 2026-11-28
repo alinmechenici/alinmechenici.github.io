@@ -1,0 +1,9 @@
+---
+layout: default
+---
+{% assign words = content | number_of_words %}{% assign minutes = words | divided_by: 220 | plus: 1 %}
+<article class="wrap narrow">
+  <p class="eyebrow">Journal · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time> · {{ minutes }} min</p>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="prose">{{ content }}</div>
+</article>

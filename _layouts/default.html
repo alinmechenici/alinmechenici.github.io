@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>{% include head.html %}</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="{{ '/' | relative_url }}"><span class="mark">{{ site.title | slice: 0 }}</span>{{ site.title | escape }}</a>
+    <nav>{% assign nav_pages = site.header_pages | default: nil %}
+{% if nav_pages %}{% for path in nav_pages %}{% assign p = site.pages | where: "path", path | first %}{% if p.title %}<a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title | escape }}</a>{% endif %}{% endfor %}
+{% else %}{% assign sorted = site.pages | where_exp: "p", "p.title" | sort: "nav_order" %}{% for p in sorted %}{% unless p.url == '/' or p.url contains '404' or p.url contains '.xml' or p.nav == false %}<a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title | escape }}</a>{% endunless %}{% endfor %}{% endif %}{% assign contact = site.contact.email | default: site.author.email %}{% if contact %}<a class="cta" href="mailto:{{ contact }}">Contact</a>{% endif %}</nav>
+  </div>
+</header>
+<main>{{ content }}</main>
+<footer class="foot">
+  <div class="wrap cols">
+    <div><p class="logo"><span class="mark">{{ site.title | slice: 0 }}</span>{{ site.title | escape }}</p><p>{{ site.description | escape }}</p></div>
+    <div>{% assign contact = site.contact.email | default: site.author.email %}{% if contact %}<p><a href="mailto:{{ contact }}">{{ contact }}</a></p>{% endif %}{% if site.contact.city %}<p>{{ site.contact.city }}{% if site.contact.country %}, {{ site.contact.country }}{% endif %}</p>{% endif %}</div>
+    <div class="small">© {{ 'now' | date: '%Y' }} {{ site.title | escape }}{% if site.plugins contains 'jekyll-feed' %}<br><a href="{{ '/feed.xml' | relative_url }}">Journal feed</a>{% endif %}</div>
+  </div>
+</footer>
+</body>
+</html>
