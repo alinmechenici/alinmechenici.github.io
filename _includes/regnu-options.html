@@ -1,0 +1,17 @@
+{%- comment -%}
+  Regnu themes: the look chosen in Regnu.Blog, from `regnu:` in _config.yml: `accent` (a CSS colour), `font`
+  (serif or sans; else the theme's own) and `logo` (an image, shown in the header).
+{%- endcomment -%}
+{%- assign o = site.regnu -%}
+{%- if o.accent or o.font -%}
+<style>
+{%- if o.accent %}
+:root { --accent: {{ o.accent }}; }
+{%- endif -%}
+{%- if o.font == "sans" %}
+body, .prose, .brand, .site-title, .card h2, .story h1, h1, h2, h3 { font-family: -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+{%- elsif o.font == "serif" %}
+body, .prose, .brand, .site-title, .card h2, .story h1, h1, h2, h3 { font-family: "Iowan Old Style", Charter, Georgia, "Times New Roman", serif; }
+{%- endif %}
+</style>
+{%- endif -%}

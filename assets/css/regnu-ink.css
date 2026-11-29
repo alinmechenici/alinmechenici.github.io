@@ -1,0 +1,59 @@
+/* Regnu Ink — a writer's theme. Regnu.Blog. */
+:root {
+  --paper: #fbfaf7; --ink: #1d1b19; --muted: #6f6a63; --rule: #e6e1d8; --accent: #a3122f; --code: #f1ede6;
+  --measure: 38rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #141312; --ink: #ece8e1; --muted: #a39d93; --rule: #2c2a27; --accent: #ff7a8e; --code: #201e1b; }
+}
+* { box-sizing: border-box; }
+html { font-size: 19px; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, Georgia, serif; line-height: 1.65;
+  -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.masthead, main, .colophon { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem; }
+.masthead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem;
+  padding-top: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
+.site-title { font-size: 1.35rem; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.masthead nav { display: flex; gap: 1.1rem; font-family: -apple-system, system-ui, sans-serif; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+.masthead nav a { color: var(--muted); text-decoration: none; }
+.masthead nav a[aria-current] , .masthead nav a:hover { color: var(--ink); }
+main { padding-top: 2.5rem; padding-bottom: 3rem; }
+.lede { font-size: 1.2rem; color: var(--muted); font-style: italic; margin: 0 0 2rem; }
+.index { list-style: none; padding: 0; margin: 0; }
+.index li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+.index time { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; padding-top: .15rem; }
+.index a { color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+.index a:hover { color: var(--accent); }
+@media (max-width: 560px) { .index li { grid-template-columns: 1fr; gap: 0; } }
+.post h1 { font-size: 2.2rem; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 .4rem; }
+.meta { color: var(--muted); font-size: .85rem; font-family: -apple-system, system-ui, sans-serif; margin: 0 0 2.2rem; }
+.post h2 { font-size: 1.4rem; margin: 2.4rem 0 .6rem; } .post h3 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+.post img { max-width: 100%; height: auto; border-radius: 4px; }
+.post blockquote { margin: 1.6rem 0; padding: 0 0 0 1.2rem; border-left: 3px solid var(--accent); color: var(--muted); font-style: italic; }
+.post hr { border: 0; text-align: center; margin: 2.5rem 0; } .post hr::after { content: "⁂"; color: var(--muted); }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .82em; background: var(--code); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem 1.2rem; overflow-x: auto; border-radius: 6px; line-height: 1.45; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; } th, td { border-bottom: 1px solid var(--rule); padding: .4rem .6rem; text-align: left; }
+.footnotes { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem; }
+sup a { text-decoration: none; }
+iframe { max-width: 100%; border-radius: 6px; }
+.tags span { color: var(--muted); font-size: .85rem; margin-right: .4rem; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-size: .9rem; }
+.pager a { text-decoration: none; }
+.colophon { border-top: 1px solid var(--rule); padding-top: 1.5rem; padding-bottom: 3rem; color: var(--muted); font-size: .8rem; font-family: -apple-system, system-ui, sans-serif; }
+.colophon p { margin: .2rem 0; }
+
+/* Listen to this article */
+.regnu-listen { display: flex; align-items: center; gap: .6rem; margin: 0 0 2rem; font-family: -apple-system, system-ui, sans-serif; }
+.regnu-listen figcaption { font-size: .8rem; color: var(--muted); margin-bottom: .3rem; }
+figure.regnu-listen { display: block; }
+.regnu-listen audio { width: 100%; }
+.regnu-listen button { font: inherit; font-size: .85rem; border: 1px solid var(--rule); background: transparent; color: var(--ink);
+  border-radius: 999px; padding: .35rem .9rem; cursor: pointer; }
+.regnu-listen button:hover, .regnu-listen button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+/* The logo chosen in Regnu.Blog (regnu.logo) */
+.regnu-logo { height: 1.8em; width: auto; vertical-align: middle; margin-right: .5em; border-radius: 6px; }

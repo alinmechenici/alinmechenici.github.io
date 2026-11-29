@@ -2,9 +2,16 @@
 layout: default
 ---
 {% assign words = content | number_of_words %}{% assign minutes = words | divided_by: 220 | plus: 1 %}
-<article class="wrap narrow">
-  <p class="eyebrow">Journal · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time> · {{ minutes }} min</p>
-  <h1>{{ page.title | escape }}</h1>
+<article class="post">
+  <header>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time> · {{ minutes }} min{% if page.author %} · {{ page.author | escape }}{% endif %}</p>
+  </header>
   {% include listen.html %}
-  <div class="prose" data-regnu-article>{{ content }}</div>
+  <div data-regnu-article>{{ content }}</div>
+  {% if page.tags.size > 0 %}<p class="tags">{% for tag in page.tags %}<span>#{{ tag }}</span> {% endfor %}</p>{% endif %}
 </article>
+<nav class="pager">
+  {% if page.previous %}<a rel="prev" href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% endif %}
+  {% if page.next %}<a rel="next" href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} →</a>{% endif %}
+</nav>
