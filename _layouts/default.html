@@ -10,6 +10,7 @@
 </header>
 <main>{{ content }}</main>
 <footer class="colophon">
+  {% include regnu-subscribe.html %}
   <p>{{ site.description | escape }}</p>
   <p>© {{ 'now' | date: '%Y' }} {{ site.author.name | default: site.title | escape }}{% if site.plugins contains 'jekyll-feed' %} · <a href="{{ '/feed.xml' | relative_url }}">Feed</a>{% endif %}</p>
 </footer>

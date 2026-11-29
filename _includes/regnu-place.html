@@ -1,0 +1,14 @@
+{%- comment -%} A post's place, its small map, and its trip: «stop 3 of 7», the previous and the next stop. {%- endcomment -%}
+{%- if page.location and page.location != "" -%}<p class="regnu-place">{{ page.location | escape }}</p>{%- endif -%}
+{%- if page.latitude -%}{%- assign regnu_here = site.posts | where: "url", page.url -%}{% include regnu-map.html places=regnu_here small=true %}{%- endif -%}
+{%- if page.trip and page.trip != "" -%}
+  {%- assign regnu_stops = site.posts | where: "trip", page.trip | sort: "date" -%}
+  {%- assign regnu_trip_page = site.pages | where: "regnu_trip", page.trip | first -%}
+  {%- for p in regnu_stops -%}{%- if p.url == page.url -%}{%- assign regnu_i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+  {%- assign regnu_prev_i = regnu_i | minus: 1 -%}{%- assign regnu_next_i = regnu_i | plus: 1 -%}
+<nav class="regnu-trip-nav">
+  <p>{% if regnu_trip_page %}<a href="{{ regnu_trip_page.url | relative_url }}">{{ page.trip | escape }}</a>{% else %}{{ page.trip | escape }}{% endif %} · {{ regnu_i | plus: 1 }} / {{ regnu_stops.size }}</p>
+  {%- if regnu_i > 0 -%}{%- assign regnu_prev = regnu_stops[regnu_prev_i] -%}<a rel="prev" href="{{ regnu_prev.url | relative_url }}">← {{ regnu_prev.title | escape }}</a>{%- endif -%}
+  {%- if regnu_next_i < regnu_stops.size -%}{%- assign regnu_next = regnu_stops[regnu_next_i] -%}<a rel="next" href="{{ regnu_next.url | relative_url }}">{{ regnu_next.title | escape }} →</a>{%- endif -%}
+</nav>
+{%- endif -%}

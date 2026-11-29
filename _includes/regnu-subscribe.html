@@ -1,0 +1,8 @@
+{%- comment -%} New posts by email through Buttondown, when _config.yml's regnu: block has buttondown: (the username). {%- endcomment -%}
+{%- if site.regnu.buttondown -%}
+<form class="regnu-subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{{ site.regnu.buttondown | url_encode }}" method="post" target="_blank">
+  <label for="regnu-subscribe-email">{{ site.regnu.subscribe_label | default: "New posts by email" | escape }}</label>
+  <span><input type="email" name="email" id="regnu-subscribe-email" autocomplete="email" required>
+  <button type="submit">{{ site.regnu.subscribe_button | default: "Subscribe" | escape }}</button></span>
+</form>
+{%- endif -%}

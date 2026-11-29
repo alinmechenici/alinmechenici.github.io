@@ -1,0 +1,8 @@
+{%- comment -%} A trip's page (trips/NAME.md): its posts in order, on a map joined by a line, then the list. {%- endcomment -%}
+{%- assign regnu_stops = site.posts | where: "trip", include.trip | sort: "date" -%}
+{% include regnu-map.html places=regnu_stops line=true %}
+<ol class="regnu-trip">
+{%- for p in regnu_stops %}
+  <li><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a> <span>{% if p.location %}{{ p.location | escape }} · {% endif %}{{ p.date | date: "%-d %b %Y" }}</span></li>
+{%- endfor %}
+</ol>

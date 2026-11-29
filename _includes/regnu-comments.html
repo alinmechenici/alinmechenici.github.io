@@ -1,0 +1,13 @@
+{%- comment -%}
+  Comments through Giscus (GitHub Discussions), when _config.yml's regnu: block has comments_repo, comments_repo_id
+  and comments_category_id (Regnu.Blog › Blog settings › Readers writes them).
+{%- endcomment -%}
+{%- assign r = site.regnu -%}
+{%- if r.comments_repo and r.comments_repo_id and r.comments_category_id -%}
+<section class="regnu-comments">
+<script src="https://giscus.app/client.js" data-repo="{{ r.comments_repo }}" data-repo-id="{{ r.comments_repo_id }}"
+  data-category="{{ r.comments_category | default: 'Comments' }}" data-category-id="{{ r.comments_category_id }}"
+  data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top"
+  data-theme="preferred_color_scheme" data-lang="{{ site.lang | default: 'en' | slice: 0, 2 }}" data-loading="lazy" crossorigin="anonymous" async></script>
+</section>
+{%- endif -%}

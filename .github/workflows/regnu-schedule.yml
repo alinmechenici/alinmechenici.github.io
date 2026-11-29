@@ -1,0 +1,33 @@
+# Regnu.Blog: rebuilds the site when a scheduled post's time comes (Jekyll leaves out posts dated in the
+# future until a build after their date). Rewritten by the app at each publish; the times are UTC.
+name: Scheduled posts
+on:
+  schedule:
+    - cron: "0 7 30 11 *"  # 2026-11-30 07:00:00 +0000
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  actions: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          kind=$(gh api "repos/$REPO/pages" --jq .build_type 2>/dev/null || echo none)
+          if [ "$kind" = "workflow" ]; then
+            # the workflow that deploys Pages, run again
+            for path in $(gh api "repos/$REPO/actions/workflows" --jq '.workflows[] | select(.state == "active") | .path'); do
+              case "$path" in *regnu-schedule*) continue ;; esac
+              if gh api "repos/$REPO/contents/$path?ref=$BRANCH" --jq .content | base64 -d | grep -q "deploy-pages"; then
+                gh workflow run "$(basename "$path")" --ref "$BRANCH"
+              fi
+            done
+          else
+            gh api -X POST "repos/$REPO/pages/builds"
+          fi

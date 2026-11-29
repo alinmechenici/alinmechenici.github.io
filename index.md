@@ -1,15 +1,6 @@
 ---
 layout: home
-title: "Hello"
+title: ""
 ---
-## chenborg cms
-
-`test`
-
-[idea](https://)
-
-
-![](/assets/images/2026/index-1.jpg)
-
-## super
+## test
 

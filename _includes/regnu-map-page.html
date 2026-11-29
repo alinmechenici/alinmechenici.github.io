@@ -1,0 +1,8 @@
+{%- comment -%} The map page (map.md at /map/): every place written from, the newest first in the list. {%- endcomment -%}
+{%- assign regnu_all = site.posts | where_exp: "p", "p.latitude" -%}
+{% include regnu-map.html places=regnu_all %}
+<ul class="regnu-places">
+{%- for p in regnu_all %}
+  <li><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a> <span>{% if p.location %}{{ p.location | escape }} · {% endif %}{{ p.date | date: "%-d %b %Y" }}</span></li>
+{%- endfor %}
+</ul>

@@ -1,0 +1,21 @@
+/* Regnu.Blog's travel kit: maps, trips, galleries, comments, the subscribe box. Colours follow the theme's
+   --accent when it has one. */
+.regnu-map { height: 420px; margin: 1.5rem 0; border-radius: 14px; overflow: hidden; z-index: 0; }
+.regnu-map-small { height: 220px; }
+.regnu-map script { display: none; }
+.regnu-place { color: var(--muted, #6b6b70); font-size: .95em; margin: .25rem 0 .75rem; }
+.regnu-place::before { content: "⌖ "; }
+.regnu-places, .regnu-trip { padding-left: 1.2rem; line-height: 1.6; }
+.regnu-places span, .regnu-trip span { color: var(--muted, #6b6b70); font-size: .9em; }
+.regnu-trip-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; margin: 2rem 0 1rem;
+  padding: .9rem 1rem; border-radius: 12px; background: color-mix(in srgb, var(--accent, #c4123f) 8%, transparent); }
+.regnu-trip-nav p { flex-basis: 100%; margin: 0; font-weight: 600; }
+.regnu-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .6rem; margin: 1.5rem 0; }
+.regnu-gallery p, .regnu-gallery figure { margin: 0; }
+.regnu-gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
+.regnu-gallery figcaption { color: var(--muted, #6b6b70); font-size: .85em; margin-top: .3rem; }
+.regnu-comments { margin-top: 3rem; }
+.regnu-subscribe { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 2rem 0; }
+.regnu-subscribe span { display: flex; gap: .5rem; flex: 1 1 260px; }
+.regnu-subscribe input { flex: 1; min-width: 0; padding: .55rem .7rem; border-radius: 8px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); background: transparent; color: inherit; font: inherit; }
+.regnu-subscribe button { padding: .55rem 1rem; border-radius: 8px; border: 0; background: var(--accent, #c4123f); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
